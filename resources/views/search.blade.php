@@ -47,7 +47,7 @@
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     @foreach ($shortcuts as $short)
                         <div class="col mb-5">
-                            <div class="card h-100" style="border-radius: 10px; background-color: {{ $short->color }}">
+                            <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $short->color }});">
                                 <div class="card-body">
                                     <div class="float-left">
                                         <h1 class="card-title text-white"><i class="{{ $short->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>

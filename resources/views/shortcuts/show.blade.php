@@ -37,9 +37,9 @@
         </div>
       </div>
         <div class="card-body">
-          <div class="card text-white text-center p-3" style="background-color: {{ $shortcut->color }};">
+          <div class="card text-white text-center p-3" style="background: linear-gradient({{ $shortcut->color }});">
             <blockquote class="blockquote mb-0">
-              <h1 class="card-title text-white"><i class="fab {{ $shortcut->icon }}"></i></h1>
+              <h1 class="card-title text-white"><i class="{{ $shortcut->icon }}"></i>{{--<i class="fab {{ $shortcut->icon }}"></i><i class="fas {{ $shortcut->icon }}"></i>--}}</h1>
                 <h2>{{ $shortcut->title }}</h2>
               <footer class="blockquote-footer text-white">
                 <p>{{ $shortcut->body }}</p>

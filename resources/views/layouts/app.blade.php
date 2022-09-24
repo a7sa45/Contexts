@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="{{ asset('logo.png') }}" sizes="192x192" rel="icon">
+    <link href="{{ asset('/shortcutsLogo.svg') }}" sizes="192x192" rel="icon">
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{__('Shortcuts')}}</title>
+    <title>الاختصارات بالعربي</title>
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -15,6 +15,21 @@
     <!-- Fonts && icons -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/all.css') }}">
+
+    <meta name="title" content="الاختصارات بالعربي - موقع لعرض اختصارات الايفون المبرمجة من قبل المحترفين في الوطن العربي">
+    <meta name="description" content="موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shortcuts-ar.com/">
+    <meta property="og:title" content="الاختصارات بالعربي - معرض اختصارات الايفون">
+    <meta property="og:description" ccontent="موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع">
+    <meta property="og:image" content="/social.png">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://shortcuts-ar.com/">
+    <meta property="twitter:title" content="الاختصارات بالعربي - معرض اختصارات الايفون">
+    <meta property="twitter:description" ccontent="موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع">
+    <meta property="twitter:image" content="/social.png">
     
     
 
@@ -88,58 +103,20 @@
 </head>
 <body>
     <div id="app">
-        <!--
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <img src="{{ asset('/logo.png') }}" width="40" height="40" alt="" loading="lazy">
-                <a class="navbar-brand" href="{{ url('/') }}" style="margin-right: 3px">
-                    {{__('Shortcuts')}}
-                </a>
-                @guest
-                <div class="navbar-nav ml-auto d-flex">
-                    <a style="display:inline-flex" class="nav-link {{ Request::is('login') ? 'active' : '' }}" href="{{ route('login') }}"><i class="fas fa-sign-in-alt"></i> {{ __('Login') }}</a>
-                    @if (Route::has('register'))
-                    
-                        <a style="display:inline-flex" class="nav-link {{ Request::is('register') ? 'active' : '' }}" href="{{ route('register') }}"><i class="fas fa-user-plus"></i> {{ __('Register') }}</a>
-                    
-                    @endif
-                </div>
-                @else
-                <div class="nav-item dropdown navbar-nav ml-auto">
-                    <a id="navbarDropdown" class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                        <img style="border-radius: 50%" src="{{ Auth::user()->photo_url }}" width="30" height="30" alt="user_logo">
-                    </a>
-
-                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                        <a class="dropdown-item" href="/user/{{ Auth::user()->username }}">
-                            <i class="fas fa-id-badge"></i>
-                            {{ Auth::user()->name }}
-                        </a>
-                        <a class="dropdown-item" style="color: red" href="{{ route('logout') }}"
-                           onclick="event.preventDefault();
-                                         document.getElementById('logout-form').submit();">
-                                         <i class="fas fa-sign-out-alt"></i>
-                            {{ __('Logout') }}
-                        </a>
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                            @csrf
-                        </form>
-                    </div>
-                </div>
-                @endguest
-            </div>
-        </nav>-->
+        
 
         <!-- test nav -->
         <div class="container">
             <header class="blog-header py-3">
                 <div class="row flex-nowrap justify-content-between align-items-center">
-                  <div class="col-4">
-                    <img src="{{ asset('/logo.png') }}" width="40" height="40" alt="" loading="lazy">
+                  <div class="col-2 col-sm-2 col-md-4">
+                    <img src="{{ asset('/shortcutsLogo.svg') }}" width="30" height="30" alt="" loading="lazy">
                   </div>
-                  <div class="col-4 text-center">
-                    <a class="blog-header-logo text-dark navbar-brand" href="/">الاختصارات</a>
+                  
+                    <div class="col-4 text-center">
+                    <a class="blog-header-logo text-dark navbar-brand" href="/">الاختصارات بالعربي</a>
                   </div>
+               
                   <div class="col-4 d-flex justify-content-end align-items-center">
                     @auth
                     <div class="dropdown">
@@ -149,7 +126,7 @@
                             </svg>
                         </a>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
-                            <a class="dropdown-item" href="/user/{{ Auth::user()->username }}">
+                            <a class="dropdown-item" href="/user/{{ Auth::user()->username }}">{{-- /@php echo '@'.Auth::user()->username @endphp --}}
                                 مرحبا بك !
                             </a>
                         </div>

@@ -495,37 +495,37 @@
                                 <div class="form-group" style="margin-top: 20px;">
                                     <label> اللون* </label>
                                     <div class="select-colors" style="text-align: center">
-                                        <input type="radio" id="f3666c" name="color" value="#f3666c" data-color="#f3666c"/>
+                                        <input type="radio" id="f3666c" name="color" value="#F36F74, #F2585E" data-color="#f3666c"/>
                                         <label class="label-color" for="f3666c" /></label>
-                                        <input type="radio" id="ff8367" name="color" value="#ff8367"  data-color="#ff8367"/>
+                                        <input type="radio" id="ff8367" name="color" value="#FF8E73, #FF7C5C"  data-color="#ff8367"/>
                                         <label class="label-color" for="ff8367" /></label>
-                                        <input type="radio" id="f8a650" name="color" value="#f8a650"  data-color="#f8a650"/>
+                                        <input type="radio" id="f8a650" name="color" value="#F8AE5F, #F7A145"  data-color="#f8a650"/>
                                         <label class="label-color" for="f8a650" /></label>
-                                        <input type="radio" id="edc501" name="color" value="#edc501"  data-color="#edc501"/>
+                                        <input type="radio" id="edc501" name="color" value="#E8CA45, #E5C238"  data-color="#edc501"/>
                                         <label class="label-color" for="edc501" /></label>
-                                        <input type="radio" id="green" name="color" value="#46c961"  data-color="#46c961"/>
+                                        <input type="radio" id="green" name="color" value="#53CD6B, #37C553"  data-color="#46c961"/>
                                         <label class="label-color" for="green" /></label>
                                         <br>
-                                        <input type="radio" id="greens" name="color" value="#02cfb0" data-color="#02cfb0"/>
+                                        <input type="radio" id="greens" name="color" value="#57CFB4, #2AC7A8" data-color="#02cfb0"/>
                                         <label class="label-color" for="greens" /></label>
-                                        <input type="radio" id="blue" name="color" value="#01cade"  data-color="#01cade"/>
+                                        <input type="radio" id="blue" name="color" value="#5ACCDE, #3FC4D9"  data-color="#01cade"/>
                                         <label class="label-color" for="blue" /></label>
-                                        <input type="radio" id="blus" name="color" value="#00b3f6"  data-color="#00b3f6"/>
+                                        <input type="radio" id="blus" name="color" value="#24BAF7, #00AFF6"  data-color="#00b3f6"/>
                                         <label class="label-color" for="blus" /></label>
-                                        <input type="radio" id="blues" name="color" value="#496ac9"  data-color="#496ac9"/>
+                                        <input type="radio" id="blues" name="color" value="#5874CA, #3D5EC2"  data-color="#496ac9"/>
                                         <label class="label-color" for="blues" /></label>
-                                        <input type="radio" id="pinkr" name="color" value="#8452c3"  data-color="#8452c3"/>
+                                        <input type="radio" id="pinkr" name="color" value="#9164C7, #7F4BBE"  data-color="#8452c3"/>
                                         <label class="label-color" for="pinkr" /></label>
                                         <br>
-                                        <input type="radio" id="pinks" name="color" value="#b97ae3" data-color="#b97ae3"/>
+                                        <input type="radio" id="pinks" name="color" value="#C085E6, #B671E2" data-color="#b97ae3"/>
                                         <label class="label-color" for="pinks" /></label>
-                                        <input type="radio" id="pinkz" name="color" value="#f58ed5"  data-color="#f58ed5"/>
+                                        <input type="radio" id="pinkz" name="color" value="#F694D8, #F583D2"  data-color="#f58ed5"/>
                                         <label class="label-color" for="pinkz" /></label>
-                                        <input type="radio" id="gry" name="color" value="#86909c"  data-color="#86909c"/>
+                                        <input type="radio" id="gry" name="color" value="#9099A3, #7E8994"  data-color="#86909c"/>
                                         <label class="label-color" for="gry" /></label>
-                                        <input type="radio" id="grys" name="color" value="#939e96"  data-color="#939e96"/>
+                                        <input type="radio" id="grys" name="color" value="#9DA79D, #8D998E"  data-color="#939e96"/>
                                         <label class="label-color" for="grys" /></label>
-                                        <input type="radio" id="gryz" name="color" value="#9d928c"  data-color="#9d928c"/>
+                                        <input type="radio" id="gryz" name="color" value="#A49995, #968984"  data-color="#9d928c"/>
                                         <label class="label-color" for="gryz" /></label>
                                     </div>
                                 </div>

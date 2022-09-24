@@ -4,6 +4,12 @@
     "/logo.png": "/logo.png",
     "/fonts/FFShamelFamily-SansOneBold.ttf": "/fonts/FFShamelFamily-SansOneBold.ttf",
     "/fonts/SFProAR_regular.ttf": "/fonts/SFProAR_regular.ttf",
+    "/fonts/vendor/font-awesome/fontawesome-webfont.eot": "/fonts/vendor/font-awesome/fontawesome-webfont.eot",
+    "/fonts/vendor/font-awesome/fontawesome-webfont.svg": "/fonts/vendor/font-awesome/fontawesome-webfont.svg",
+    "/fonts/vendor/font-awesome/fontawesome-webfont.ttf": "/fonts/vendor/font-awesome/fontawesome-webfont.ttf",
+    "/fonts/vendor/font-awesome/fontawesome-webfont.woff": "/fonts/vendor/font-awesome/fontawesome-webfont.woff",
+    "/fonts/vendor/font-awesome/fontawesome-webfont.woff2": "/fonts/vendor/font-awesome/fontawesome-webfont.woff2",
+    "/css/all.css": "/css/all.css",
     "/css/bootstrap.min.css": "/css/bootstrap.min.css",
     "/css/style.css": "/css/style.css"
 }
