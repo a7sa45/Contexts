@@ -24,8 +24,8 @@ Auth::routes();
 Route::resource('/shortcuts', ShortcutController::class)->name('*','shortcuts');
 Route::resource('/comments', CommentController::class);
 
-Route::get('/user/{username}', [App\Http\Controllers\HomeController::class, 'profile'])->name('profile');
-Route::get('/user/{username}/edit', [App\Http\Controllers\HomeController::class, 'edit'])->name('edit_profile');
+Route::get('/@{username}', [App\Http\Controllers\HomeController::class, 'profile'])->name('profile');
+Route::get('/@{username}/edit', [App\Http\Controllers\HomeController::class, 'edit'])->name('edit_profile');
 Route::post('/user/edit', [App\Http\Controllers\HomeController::class, 'update'])->name('update_profile');
 
 Route::post('/like-short/{id}',[ShortcutController::class,'likeShort'])->name('like.short');

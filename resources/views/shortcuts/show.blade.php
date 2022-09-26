@@ -8,7 +8,7 @@
       <div class="card" style="border-top: 0; border-left: 0; border-right: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
         <div class="media" style="margin: 20px;"> <img style="border-radius: 50%" src="{{ $shortcut->user->photo_url }}" class="mr-3" height="50">
           <div class="media-body" style="margin-right: 10px; weidth:10px">
-              <a style="color: #212529" href="/user/{{ $shortcut->user->username }}">
+              <a style="color: #212529" href="/<?php echo '@'.$shortcut->user->username ?>">
               <h6 class="mt-1 mb-0">{{ $shortcut->user->name }}</h6></a> <span class="text-muted">{{ $shortcut->user->username }}@</span>
           </div>
           <h3 class="card-title text-white" style="color: #212529">
@@ -114,7 +114,7 @@
                                   @endauth
                                 </h3>
                     </div>
-                    <a style="color: #212529" href="/user/{{ $comment->user->username }}"><h6 class="mt-1 mb-0">{{ $comment->user->name }}</h6></a> <span class="text-muted">{{ $comment->user->username }}@</span>
+                    <a style="color: #212529" href="/<?php echo '@'.$comment->user->username ?>"><h6 class="mt-1 mb-0">{{ $comment->user->name }}</h6></a> <span class="text-muted">{{ $comment->user->username }}@</span>
                   <p>{{ $comment->comment }}</p>
               </div>
             </div>

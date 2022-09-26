@@ -126,7 +126,7 @@
                             </svg>
                         </a>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
-                            <a class="dropdown-item" href="/user/{{ Auth::user()->username }}">{{-- /@php echo '@'.Auth::user()->username @endphp --}}
+                            <a class="dropdown-item" href="/<?php echo '@'.Auth::user()->username ?>">{{-- /@php echo '@'.Auth::user()->username @endphp --}}
                                 مرحبا بك !
                             </a>
                         </div>
@@ -136,7 +136,7 @@
                             <img style="border-radius: 50%" src="{{ Auth::user()->photo_url }}" width="30" height="30" alt="user_logo">
                         </a>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                          <a class="dropdown-item" href="/user/{{ Auth::user()->username }}">
+                          <a class="dropdown-item" href="/<?php echo '@'.Auth::user()->username ?>">
                                 <i class="fas fa-id-badge"></i>
                                 {{ Auth::user()->name }}
                             </a>
