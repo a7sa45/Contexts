@@ -31,7 +31,7 @@
                                     <br>
                                     <div class="form-group">
                                         <label> الرابط* </label>
-                                        <input class="form-control @error('title') is-invalid @enderror" type="name" value="{{ old('url') }}" name="url">
+                                        <input type="url" class="form-control @error('url') is-invalid @enderror" type="name" value="{{ old('url') }}" name="url">
                                         @error('url')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>

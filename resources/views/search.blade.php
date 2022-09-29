@@ -52,7 +52,7 @@
                                     <div class="float-left">
                                         <h1 class="card-title text-white"><i class="{{ $short->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
                                     </div>
-                                    <div class="float-right">
+                                    <div class="float-right" style="z-index:3; position:relative;">
                                         <h3 class="card-title text-white">
                                             <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fas fa-ellipsis-h"></i>
@@ -62,7 +62,10 @@
                                                 @auth
                                                     @if (Auth::user()->id == $short->user->id)
                                                         <div role="separator" class="dropdown-divider"></div>
-                                                        <a class="dropdown-item" href="#three"><i class="far fa-edit"></i> {{__('Edit')}}</a>
+                                                        <form class="dropdown-item" action="/shortcuts/{{ $short->id }}/edit" method="get" style="float: right;">
+                                                            @csrf
+                                                            <button class="dropdown-item" type="submit" class="btn btn-outline-dark" style="width: 100px;"> {{__('Edit')}} <i class="far fa-edit"></i></button>
+                                                        </form>
                                                     @endif
                                                 @endauth
                                               </div>
@@ -71,6 +74,7 @@
                                 </div>
                                 <div class="card-footer pt-0 border-top-0 bg-transparent">
                                     <a href="/shortcuts/{{ $short->id }}"><h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5></a>
+                                    <a href="/shortcuts/{{ $short->id }}" class="stretched-link"></a>
                                     <!--
                                     <p class="card-text text-white text-truncate" style="font-size: small;">
                                         <span class="badge badge-light"><svg class="bi bi-person-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">

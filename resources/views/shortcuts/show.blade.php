@@ -6,7 +6,7 @@
     <div class="card">
       <!--card header-->
       <div class="card" style="border-top: 0; border-left: 0; border-right: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
-        <div class="media" style="margin: 20px;"> <img style="border-radius: 50%" src="{{ $shortcut->user->photo_url }}" class="mr-3" height="50">
+        <div class="media" style="margin: 20px;"><a style="color: #212529" href="/<?php echo '@'.$shortcut->user->username ?>"> <img style="border-radius: 50%" src="{{ $shortcut->user->photo_url }}" class="mr-3" height="50"></a>
           <div class="media-body" style="margin-right: 10px; weidth:10px">
               <a style="color: #212529" href="/<?php echo '@'.$shortcut->user->username ?>">
               <h6 class="mt-1 mb-0">{{ $shortcut->user->name }}</h6></a> <span class="text-muted">{{ $shortcut->user->username }}@</span>
@@ -70,7 +70,10 @@
               @endif
             </div>
             <div style="margin-top: 10px; float: left;">
-              <a type="submit" class="btn text-dark btn-lg" style="border:0"><i class="fab fa-font-awesome-flag"></i></a>
+              
+              <a type="submit" href="mailto:abod72001gen@gmail.com?&subject=%20{{ $shortcut->title }}%20
+              &body=%20{{ Auth::user()->username }}%20%20البلاغ:"
+               class="btn text-dark btn-lg" style="border:0"><i class="fab fa-font-awesome-flag"></i></a>
             </div>
           </div>
           @else
@@ -94,7 +97,7 @@
 <div class="card">
     <section>
       @foreach ($shortcut->comments as $comment)
-            <div class="media" style="margin: 20px;"> <img style="border-radius: 50%" src="{{ $comment->user->photo_url }}" class="mr-3" height="50">
+            <div class="media" style="margin: 20px;"><a style="color: #212529" href="/<?php echo '@'.$comment->user->username ?>"> <img style="border-radius: 50%" src="{{ $comment->user->photo_url }}" class="mr-3" height="50"></a>
               <div class="media-body" style="margin-right: 10px">
               <div class="float-right">
                                 <h3 class="card-title ">
