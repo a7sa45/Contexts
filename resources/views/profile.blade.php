@@ -65,18 +65,18 @@
                                 <div class="float-right" style="z-index:3; position:relative;">
                                     <h3 class="card-title text-white">
                                         <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                            <i class="fas fa-ellipsis-h"></i>
+                                            <i class="fas fa-share-alt"></i>
                                         </a>
                                         <div class="dropdown-menu">
-                                            <a class="dropdown-item" href="#one"><i class="fas fa-share-square"></i> {{__('Share')}}</a>
-                                            
-                                            @can('update', $short)
-                                                <form class="dropdown-item" action="/shortcuts/{{ $short->id }}/edit" method="get" style="margin-top: 10px; float: right;">
-                                                    @csrf
-                                                    <button class="dropdown-item" type="submit" class="btn btn-outline-dark" style="width: 100px;"> {{__('Edit')}} <i class="far fa-edit"></i></button>
-                                                </form>
-                                            @endcan
-                                            
+                                            <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
+                                                <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
+                                            </a>
+                                            <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
+                                                <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
+                                            </a>
+                                            <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
+                                                <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
+                                            </a>
                                         </div>
                                     </h3>
                                 </div>
@@ -135,18 +135,18 @@
                             <div class="float-right" style="z-index:3; position:relative;">
                                 <h3 class="card-title text-white">
                                     <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fas fa-ellipsis-h"></i>
+                                        <i class="fas fa-share-alt"></i>
                                     </a>
                                     <div class="dropdown-menu">
-                                        <a class="dropdown-item" href="#one"><i class="fas fa-share-square"></i> {{__('Share')}}</a>
-                                        
-                                        @can('update', $like)
-                                            <form class="dropdown-item" action="/shortcuts/{{ $like->id }}/edit" method="get" style="margin-top: 10px; float: right;">
-                                                @csrf
-                                                <button class="dropdown-item" type="submit" class="btn btn-outline-dark" style="width: 100px;"> {{__('Edit')}} <i class="far fa-edit"></i></button>
-                                            </form>
-                                        @endcan
-                                        
+                                        <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
+                                            <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
+                                        </a>
+                                        <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
+                                            <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
+                                        </a>
+                                        <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
+                                            <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
+                                        </a>
                                     </div>
                                 </h3>
                             </div>
@@ -194,18 +194,18 @@
                         <div class="float-right" style="z-index:3; position:relative;">
                             <h3 class="card-title text-white">
                                 <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                    <i class="fas fa-ellipsis-h"></i>
+                                    <i class="fas fa-share-alt"></i>
                                 </a>
                                 <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="#one"><i class="fas fa-share-square"></i> {{__('Share')}}</a>
-                                    
-                                    @can('update', $comment->shortcut)
-                                        <form class="dropdown-item" action="/shortcuts/{{ $comment->shortcut->id }}/edit" method="get" style="margin-top: 10px; float: right;">
-                                            @csrf
-                                            <button class="dropdown-item" type="submit" class="btn btn-outline-dark" style="width: 100px;"> {{__('Edit')}} <i class="far fa-edit"></i></button>
-                                        </form>
-                                    @endcan
-                                    
+                                    <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
+                                        <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
+                                    </a>
+                                    <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
+                                        <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
+                                    </a>
+                                    <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
+                                        <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
+                                    </a>
                                 </div>
                             </h3>
                         </div>

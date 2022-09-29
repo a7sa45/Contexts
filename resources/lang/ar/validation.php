@@ -124,7 +124,7 @@ return [
     'starts_with' => 'The :attribute must start with one of the following: :values.',
     'string' => 'The :attribute must be a string.',
     'timezone' => 'The :attribute must be a valid timezone.',
-    'unique' => 'The :attribute has already been taken.',
+    'unique' => ':attribute مستخدم.',
     'uploaded' => 'The :attribute failed to upload.',
     'url' => ':attribute غير صحيح.',
     'uuid' => 'The :attribute must be a valid UUID.',
@@ -163,7 +163,8 @@ return [
         'name' => 'الاسم',
         'username' => 'اسم المستخدم',
         'photo_url' => 'رابط الصورة',
-        'bio' => 'النبذة التعريفية'
+        'bio' => 'النبذة التعريفية',
+        'email' => 'البريد الالكتروني'
     ],
 
 ];
