@@ -17,7 +17,6 @@
             </a>
             <div class="dropdown-menu">
                 <a class="dropdown-item" href="#one"><i class="fas fa-share-square"></i> {{__('Share')}}</a>
-                
                 @can('update', $shortcut)
                     <form class="dropdown-item" action="/shortcuts/{{ $shortcut->id }}/edit" method="get" style="margin-top: 10px; float: right;">
                         @csrf
@@ -49,7 +48,7 @@
           </div>
           @auth
           <div style="display: inline">
-            <div style="margin-top: 10px; float: left;">
+            <div style="margin-top: 10px; float: right;">
               @if(!$shortcut->liked())
                 <form action="{{ route('like.short', $shortcut->id) }}"
                   method="post">
@@ -70,12 +69,12 @@
                 </form>
               @endif
             </div>
-            <div style="margin-top: 10px; float: right;">
+            <div style="margin-top: 10px; float: left;">
               <a type="submit" class="btn text-dark btn-lg" style="border:0"><i class="fab fa-font-awesome-flag"></i></a>
             </div>
           </div>
           @else
-          <div style="margin-top: 10px; float: left;">
+          <div style="margin-top: 10px; float: right;">
             <button
               onclick="location.href='/login';"
               class="btn text-dark btn-lg">

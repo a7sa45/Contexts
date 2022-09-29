@@ -48,6 +48,10 @@ class ShortcutController extends Controller
             'url'    => ['required', 'url'],
             'icon'   => ['required', 'string'],
             'color'  => ['required', 'string'],
+             
+            'title.required'    => ['العنوان مطلوب'],
+            
+            
         ]);
 
         auth()->user()->shortcuts()->create([
