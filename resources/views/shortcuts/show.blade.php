@@ -16,7 +16,10 @@
                 <i style="color: #212529" class="fas fa-ellipsis-v"></i>
             </a>
             <div class="dropdown-menu">
-                <a class="dropdown-item" href="#one"><i class="fas fa-share-square"></i> {{__('Share')}}</a>
+              <a type="dropdown-item" href="mailto:abod72001gen@gmail.com?&subject=%20{{ $shortcut->title }}%20
+                &body=%20{{ Auth::user()->username }}%20%20البلاغ:"
+                 class="btn text-dark dropdown-item"><i class="fab fa-font-awesome-flag"></i> إبلاغ</a>
+
                 @can('update', $shortcut)
                     <form class="dropdown-item" action="/shortcuts/{{ $shortcut->id }}/edit" method="get" style="margin-top: 10px; float: right;">
                         @csrf
@@ -70,10 +73,21 @@
               @endif
             </div>
             <div style="margin-top: 10px; float: left;">
+              <a class="btn text-dark btn-lg" data-toggle="dropdown" style="position: relative;" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                <i class="fas fa-share-alt"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $shortcut->id }}&text={{ $shortcut->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
+                    <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
+                </a>
+                <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $shortcut->id }}" target="_blank">
+                    <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
+                </a>
+                <a class="m-1" href="https://wa.me/?text={{ $shortcut->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $shortcut->id }}" target="_blank">
+                    <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
+              </a>
+              </div>
               
-              <a type="submit" href="mailto:abod72001gen@gmail.com?&subject=%20{{ $shortcut->title }}%20
-              &body=%20{{ Auth::user()->username }}%20%20البلاغ:"
-               class="btn text-dark btn-lg" style="border:0"><i class="fab fa-font-awesome-flag"></i></a>
             </div>
           </div>
           @else

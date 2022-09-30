@@ -11,12 +11,13 @@
                     </div>
                     <!--end of col-->
                     <div class="col">
-                        <input class="form-control form-control-lg form-control-borderless" name="search" type="search" placeholder="ابحث باسم الاختصار">
+                        <input class="form-control form-control-lg form-control-borderless" name="search" type="search" placeholder="ابحث باسم الاختصار او بالوصف">
                     </div>
                     <!--end of col-->
+                    <!--
                     <div class="col-auto">
                         <button class="btn btn-lg" type="submit"><i class="fas fa-search"></i></button>
-                    </div>
+                    </div>-->
                     <!--end of col-->
                 </div>
             </form>
@@ -26,18 +27,7 @@
     <br>
     <div class="nav-scroller py-1 mb-2">
         <nav class="nav d-flex justify-content-between">
-          <a class="p-2 text-muted" href="#">الاشهر</a>
-          <a class="p-2 text-muted" href="#">U.S.</a>
-          <a class="p-2 text-muted" href="#">Technology</a>
-          <a class="p-2 text-muted" href="#">Design</a>
-          <a class="p-2 text-muted" href="#">Culture</a>
-          <a class="p-2 text-muted" href="#">Business</a>
-          <a class="p-2 text-muted" href="#">Politics</a>
-          <a class="p-2 text-muted" href="#">Opinion</a>
-          <a class="p-2 text-muted" href="#">Science</a>
-          <a class="p-2 text-muted" href="#">Health</a>
-          <a class="p-2 text-muted" href="#">Style</a>
-          <a class="p-2 text-muted" href="#">Travel</a>
+          <a class="p-2 text-muted" href="#">البحث</a>
         </nav>
       </div>
     <hr>
