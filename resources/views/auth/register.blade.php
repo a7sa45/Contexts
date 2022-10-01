@@ -1,5 +1,6 @@
 @extends('layouts.app')
-
+@section('title','تسجيل مستخدم جديد')
+@section('description','هنا يمكنك تسجيل مستخدم جديد لتتمكن من إضافة الإختصارات والتعليق')
 @section('content')
 <div class="container">
     <div class="jumbotron jumbotron-fluid" style="text-align: center;">

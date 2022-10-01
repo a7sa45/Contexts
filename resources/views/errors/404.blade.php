@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('title','الإختصارات بالعربي 404')
 
 @section('content')
     <div class="jumbotron jumbotron-fluid" style="text-align: center; border-radius: 1%;">

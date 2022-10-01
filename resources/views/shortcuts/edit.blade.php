@@ -1,5 +1,6 @@
 @extends('layouts.app')
-
+@section('title',$shortcut->title)
+@section('description',$shortcut->body)
 @section('content')
 <div class="container">
     <div class="jumbotron jumbotron-fluid" style="text-align: center; border-radius: 1%;">

@@ -1,5 +1,6 @@
 @extends('layouts.app')
-
+@section('title','جميع الاختصارات')
+@section('description','الاختصارات بالعربي - موقع لعرض اختصارات الايفون المبرمجة من قبل المحترفين في الوطن العربي')
 @section('content')
 
     <div class="container px-4 px-lg-5">
@@ -7,7 +8,7 @@
             @forelse ($shortcuts as $short)
                 <div class="col mb-5">
                     <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $short->color }});">
-                        <div class="card-body "><!--p-4-->
+                        <div class="card-body ">
                             <div class="float-left">
                                 <h1 class="card-title text-white"><i class="{{ $short->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
                             </div>
@@ -32,6 +33,7 @@
                         </div>
                         
                         <div class="card-footer pt-0 border-top-0 bg-transparent"><!--p-4-->
+<<<<<<< HEAD
                             <h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5>
                             <a href="/shortcuts/{{ $short->id }}" class="stretched-link"></a>
                             <!--
@@ -40,6 +42,9 @@
                                 <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
                                 </svg> {{ $short->user->name }} </span>
                             </p>-->
+=======
+                            <a href="/shortcuts/{{ $short->id }}"><h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5></a>
+>>>>>>> 394c6273e2c33f2e7edcae1a79beb754fb480be0
                         </div>
                     </div>
                 </div>

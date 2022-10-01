@@ -1,5 +1,6 @@
 @extends('layouts.app')
-
+@section('title','البحث عن الإختصارات')
+@section('description','الاختصارات بالعربي - موقع لعرض اختصارات الايفون المبرمجة من قبل المحترفين في الوطن العربي')
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
@@ -25,11 +26,11 @@
         <!--end of col-->
     </div>
     <br>
-    <div class="nav-scroller py-1 mb-2">
+    <!-- <div class="nav-scroller py-1 mb-2">
         <nav class="nav d-flex justify-content-between">
           <a class="p-2 text-muted" href="#">البحث</a>
         </nav>
-      </div>
+      </div> -->
     <hr>
     @if($shortcuts->isNotEmpty())
         
