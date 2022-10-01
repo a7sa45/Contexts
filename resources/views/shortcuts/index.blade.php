@@ -33,7 +33,6 @@
                         </div>
                         
                         <div class="card-footer pt-0 border-top-0 bg-transparent"><!--p-4-->
-<<<<<<< HEAD
                             <h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5>
                             <a href="/shortcuts/{{ $short->id }}" class="stretched-link"></a>
                             <!--
@@ -42,9 +41,9 @@
                                 <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
                                 </svg> {{ $short->user->name }} </span>
                             </p>-->
-=======
-                            <a href="/shortcuts/{{ $short->id }}"><h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5></a>
->>>>>>> 394c6273e2c33f2e7edcae1a79beb754fb480be0
+
+                            
+
                         </div>
                     </div>
                 </div>

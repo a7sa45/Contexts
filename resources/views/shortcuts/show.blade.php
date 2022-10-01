@@ -18,10 +18,17 @@
                 <i style="color: #212529" class="fas fa-ellipsis-v"></i>
             </a>
             <div class="dropdown-menu">
-              <a type="dropdown-item" href="mailto:abod72001gen@gmail.com?&subject=%20{{ $shortcut->title }}%20
+                @auth
+                <a type="dropdown-item" href="mailto:abod72001gen@gmail.com?&subject=%20{{ $shortcut->title }}%20
                 &body=%20{{ Auth::user()->username }}%20%20البلاغ:"
                  class="btn text-dark dropdown-item"><i class="fab fa-font-awesome-flag"></i> إبلاغ</a>
-
+                @else
+                  <a type="dropdown-item"
+                  href="/login"
+                  class="btn text-dark dropdown-item">
+                  <i class="fab fa-font-awesome-flag"> إبلاغ</i>
+                </a>
+                @endauth
                 @can('update', $shortcut)
                     <form class="dropdown-item" action="/shortcuts/{{ $shortcut->id }}/edit" method="get" style="margin-top: 10px; float: right;">
                         @csrf
