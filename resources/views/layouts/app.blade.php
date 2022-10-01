@@ -7,7 +7,8 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>الاختصارات بالعربي</title>
+    <title>@yield('title', 'الاختصارات بالعربي')</title>
+
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -16,8 +17,8 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/all.css') }}">
 
-    <meta name="title" content="الاختصارات بالعربي - موقع لعرض اختصارات الايفون المبرمجة من قبل المحترفين في الوطن العربي">
-    <meta name="description" content="موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع">
+    <meta name="title" content="@yield('title', 'الاختصارات بالعربي')">
+    <meta name="description" content="@yield('description', 'موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع')">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shortcuts-ar.com/">
@@ -35,14 +36,6 @@
 
     <!-- Styles -->
     @if(config('app.locale') == 'ar')
-
-    <!--
-        <link 
-    rel="stylesheet"
-    href="https://cdn.rtlcss.com/bootstrap/v4.5.3/css/bootstrap.min.css"
-    integrity="sha384-JvExCACAZcHNJEc7156QaHXTnQL3hQBixvj5RV5buE7vgnNEzzskDtx9NQ4p6BJe"
-    crossorigin="anonymous" />
-    -->
     
     
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
@@ -153,14 +146,14 @@
                     </div>
                     @else
                     <div class="dropdown">
-                        <a class="btn" type="button" id="dropdownMenuButton3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <button class="btn" type="button" id="dropdownMenuButton3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <h4><i class="fas fa-user-cog"></i></h4>
-                        </a>
+                        </button>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
-                            <a style="display:inline-flex" class="dropdown-item" href="{{ route('login') }}"><i class="fas fa-sign-in-alt"></i>  دخول  </a>
+                            <a style="display:inline-flex flex" class="dropdown-item" href="{{ route('login') }}"><i class="fas fa-sign-in-alt"></i>  دخول  </a>
                             
                             @if (Route::has('register'))
-                                <a style="display:inline-flex" class="dropdown-item" href="{{ route('register') }}"><i class="fas fa-user-plus"></i>  تسجيل  </a>
+                                <a style="display:inline-flex flex" class="dropdown-item" href="{{ route('register') }}"><i class="fas fa-user-plus"></i>  تسجيل  </a>
                             @endif
                         </div>
                     </div>

@@ -1,5 +1,6 @@
 @extends('layouts.app')
-
+@section('title','إضافة إختصار')
+@section('description','هنا يمكنك إضافة الاختصارات للآيفون ومشاركتها')
 @section('content')
 <div class="container">
     <div class="jumbotron jumbotron-fluid" style="text-align: center; border-radius: 1%;">
@@ -39,12 +40,6 @@
                                         @enderror
                                         <br>
                                     </div>
-                                    <!--
-                                    <div class="form-group">
-                                        <label> الايقونه: </label>
-                                        <input class="form-control" type="name" name="icon"><br>
-                                    </div>
-                                    -->
 
 
                                     <div class="form-group">
@@ -486,12 +481,6 @@
                                     </div>
                                     
 
-                                    <!--
-                                    <div class="form-group" style="margin-top: 20px;">
-                                        <label> اللون : </label>
-                                        <input type="color" name="color" value="#e66465" style="width: 90px;"><br>
-                                    </div>
-                                -->
                                 <div class="form-group" style="margin-top: 20px;">
                                     <label> اللون* </label>
                                     <div class="select-colors" style="text-align: center">
@@ -529,7 +518,6 @@
                                         <label class="label-color" for="gryz" /></label>
                                     </div>
                                 </div>
-
 
 
                                     <div class="form-group">

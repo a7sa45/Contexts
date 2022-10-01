@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+@section('title','الملف الشخصي')
 @section('content')
 <div class="container d-flex justify-content-center" style="margin-top: 0;">
     <div class="card" style="width: 100%">
