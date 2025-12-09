@@ -28,4 +28,9 @@ class Shortcut extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function tweets()
+    {
+        return $this->hasMany(Tweet::class);
+    }
 }

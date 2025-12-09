@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title','إضافة إختصار')
-@section('description','هنا يمكنك إضافة الاختصارات للآيفون ومشاركتها')
+@section('title','إضافة سياق')
+@section('description','هنا يمكنك إضافة السياقات ومشاركتها')
 @section('content')
 <div class="container">
     <div class="jumbotron jumbotron-fluid" style="text-align: center; border-radius: 1%;">
         <div class="container">
-        <h1 class="display-4">إضافة اختصار</h1>
+        <h1 class="display-4">إضافة سياق</h1>
         <p class="lead text-info">انشر ابداعك للعالم !</p>
         </div>
     </div>
@@ -30,79 +30,8 @@
                                             @enderror
                                     </div>
                                     <br>
-                                    <div class="form-group">
-                                        <label> الرابط* </label>
-                                        <input type="url" class="form-control @error('url') is-invalid @enderror" type="name" value="{{ old('url') }}" name="url">
-                                        @error('url')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                        @enderror
-                                        <br>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label for="icon"> الإقونة* </label>
-                                        <select class="form-control" id="icon" name="icon">
-                                        <option value="fas fa-align-left">&#xf036; fa-align-left</option>
-                                        <option value="fas fa-align-right">&#xf038; fa-align-right</option>
-                                        <option value="fab fa-amazon">&#xf270; fa-amazon</option>
-                                        <option value="fas fa-ambulance">&#xf0f9; fa-ambulance</option>
-                                        <option value="fas fa-anchor">&#xf13d; fa-anchor</option>
-                                        <option value="fab fa-android">&#xf17b; fa-android</option>
-                                        <option value="fab fa-angellist">&#xf209; fa-angellist</option>
-                                        <option value="fas fa-angle-double-down">&#xf103; fa-angle-double-down</option>
-                                        <option value="fas fa-angle-double-left">&#xf100; fa-angle-double-left</option>
-                                        <option value="fas fa-angle-double-right">&#xf101; fa-angle-double-right</option>
-                                        <option value="fas fa-angle-double-up">&#xf102; fa-angle-double-up</option>
-                                        <option value="fas fa-angle-left">&#xf104; fa-angle-left</option>
-                                        <option value="fas fa-angle-right">&#xf105; fa-angle-right</option>
-                                        <option value="fas fa-angle-up">&#xf106; fa-angle-up</option>
-                                        <option value="fab fa-apple">&#xf179; fa-apple</option>
-                                        <option value="fas fa-archive">&#xf187; fa-archive</option>
-                                        <option value="fas fa-area-chart">&#xf1fe; fa-area-chart</option>
-                                        <option value="fas fa-arrow-circle-down">&#xf0ab; fa-arrow-circle-down</option>
-                                        <option value="fas fa-arrow-circle-left">&#xf0a8; fa-arrow-circle-left</option>
-                                        <option value="fas fa-arrow-circle-o-down">&#xf01a; fa-arrow-circle-o-down</option>
-                                        <option value="fas fa-arrow-circle-o-left">&#xf190; fa-arrow-circle-o-left</option>
-                                        <option value="fas fa-arrow-circle-o-right">&#xf18e; fa-arrow-circle-o-right</option>
-                                        <option value="fas fa-arrow-circle-o-up">&#xf01b; fa-arrow-circle-o-up</option>
-                                        <option value="fas fa-arrow-circle-right">&#xf0a9; fa-arrow-circle-right</option>
-                                        <option value="fas fa-arrow-circle-up">&#xf0aa; fa-arrow-circle-up</option>
-                                        <option value="fas fa-arrow-down">&#xf063; fa-arrow-down</option>
-                                        <option value="fas fa-arrow-left">&#xf060; fa-arrow-left</option>
-                                        <option value="fas fa-arrow-right">&#xf061; fa-arrow-right</option>
-                                        <option value="fas fa-arrow-up">&#xf062; fa-arrow-up</option>
-                                        <option value="fas fa-arrows">&#xf047; fa-arrows</option>
-                                        <option value="fas fa-arrows-alt">&#xf0b2; fa-arrows-alt</option>
-                                        <option value="fas fa-arrows-h">&#xf07e; fa-arrows-h</option>
-                                        <option value="fas fa-arrows-v">&#xf07d; fa-arrows-v</option>
-                                        <option value="fas fa-asterisk">&#xf069; fa-asterisk</option>
-                                        <option value="fas fa-at">&#xf1fa; fa-at</option>
-                                        <option value="fas fa-automobile">&#xf1b9; fa-automobile</option>
-                                        <option value="fas fa-backward">&#xf04a; fa-backward</option>
-                                        <option value="fas fa-balance-scale">&#xf24e; fa-balance-scale</option>
-                                        <option value="fas fa-ban">&#xf05e; fa-ban</option>
-                                        <option value="fas fa-bank">&#xf19c; fa-bank</option>
-                                        <option value="fas fa-bar-chart">&#xf080; fa-bar-chart</option>
-                                        <option value="fas fa-bar-chart-o">&#xf080; fa-bar-chart-o</option>
-                                        <option value="fas fa-battery-full">&#xf240; fa-battery-full</option>
-                                        <option value="fab fa-behance">&#xf1b4; fa-behance</option>
-                                        <option value="fab fa-behance-square">&#xf1b5; fa-behance-square</option>
-                                        <option value="fas fa-bell">&#xf0f3; fa-bell</option>
-                                        <option value="fas fa-bell-o">&#xf0a2; fa-bell-o</option>
-                                        <option value="fas fa-bell-slash">&#xf1f6; fa-bell-slash</option>
-                                        <option value="fas fa-bell-slash-o">&#xf1f7; fa-bell-slash-o</option>
-                                        <option value="fas fa-bicycle">&#xf206; fa-bicycle</option>
-                                        <option value="fas fa-binoculars">&#xf1e5; fa-binoculars</option>
-                                        <option value="fas fa-birthday-cake">&#xf1fd; fa-birthday-cake</option>
-                                        <option value="fab fa-bitbucket">&#xf171; fa-bitbucket</option>
-                                        <option value="fab fa-bitbucket-square">&#xf172; fa-bitbucket-square</option>
-                                        <option value="fab fa-bitcoin">&#xf15a; fa-bitcoin</option>
-                                        </select>
-                                    </div>
-                                    
+                                    <!-- Hidden icon field with default value -->
+                                    <input type="hidden" name="icon" value="fas fa-hashtag">
 
                                 <div class="form-group" style="margin-top: 20px;">
                                     <label> اللون* </label>
@@ -151,7 +80,7 @@
                                 </form>
                                 <a class="btn btn-outline-dark" href="/">إلغاء</a>
                             {{--
-                            <a href="/login">يجب عليك تسجيل الدخول لاضافة اختصار</a>
+                            <a href="/login">يجب عليك تسجيل الدخول لاضافة سياق</a>
                             --}}
                         </div>
                     </div>

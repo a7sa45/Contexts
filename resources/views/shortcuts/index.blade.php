@@ -1,93 +1,56 @@
 @extends('layouts.app')
-@section('title','جميع الاختصارات')
-@section('description','الاختصارات بالعربي - موقع لعرض اختصارات الايفون المبرمجة من قبل المحترفين في الوطن العربي')
+@section('title','جميع السياقات')
+@section('description','السياقات - موقع لعرض السياقات والمواضيع من قبل المحترفين في الوطن العربي')
 @section('content')
 
-    <div class="container px-4 px-lg-5">
-        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
-            @forelse ($shortcuts as $short)
-                <div class="col mb-5">
-                    <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $short->color }});">
-                        <div class="card-body ">
-                            <div class="float-left">
-                                <h1 class="card-title text-white"><i class="{{ $short->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
+<div class="container py-4">
+    <h2 class="mb-4"><i class="fas fa-hashtag"></i> جميع السياقات</h2>
+    
+    <div class="row">
+        @forelse ($shortcuts as $context)
+            <div class="col-md-4 mb-4">
+                <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $context->color }}); min-height: 280px;">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h1 class="text-white mb-3"><i class="fas fa-hashtag"></i></h1>
+                        <h4 class="text-white mb-2">{{ $context->title }}</h4>
+                        <p class="text-white small flex-grow-1">{{ Str::limit($context->body, 100) }}</p>
+                        <div class="mt-auto">
+                            <div class="mb-3">
+                                <span class="badge badge-light ml-2"><i class="fas fa-heart"></i> {{ $context->likeCount }}</span>
+                                <span class="badge badge-light"><i class="fas fa-comment"></i> {{ $context->tweets->count() }}</span>
                             </div>
-                            <div class="float-right" style="z-index:3; position:relative;">
-                                <h3 class="card-title text-white">
-                                    <a class="text-white" data-toggle="dropdown" style="position: relative;" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fas fa-share-alt"></i>
-                                    </a>
-                                    <div class="dropdown-menu">
-                                        <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
-                                            <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
-                                        </a>
-                                        <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                            <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
-                                        </a>
-                                        <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                            <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
-                                        </a>
-                                    </div>
-                                </h3>
-                            </div>
-                        </div>
-                        
-                        <div class="card-footer pt-0 border-top-0 bg-transparent"><!--p-4-->
-                            <h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5>
-                            <a href="/shortcuts/{{ $short->id }}" class="stretched-link"></a>
-                            <!--
-                            <p class="card-text text-white text-truncate" style="font-size: small;">
-                                <span class="badge badge-light"><svg class="bi bi-person-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
-                                </svg> {{ $short->user->name }} </span>
-                            </p>-->
-
-                            
-
+                            <a href="/shortcuts/{{ $context->id }}" class="btn btn-light btn-sm">عرض السياق</a>
                         </div>
                     </div>
                 </div>
-            @empty
-                <div class="col mb-5">
-                    <div class="card h-100 bg-warning" style="border-radius: 10px; background-color: ">
-                        <div class="card-body">
-                            <div class="float-left">
-                                <h1 class="card-title text-info"><i class="fas fa-italic"></i></h1>
-                            </div>
-                            <div class="float-right">
-                            </div>
-                        </div>
-                        <div class="card-footer pt-0 border-top-0 bg-transparent">
-                            <h4 class="card-title"> لا توجد اختصارات</a></h4>
-                        </div>
+            </div>
+        @empty
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i> لا توجد سياقات حالياً
+                </div>
+            </div>
+        @endforelse
+        
+        @auth
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 bg-light text-center" style="border-radius: 10px; min-height: 280px; border: 2px dashed #dee2e6;">
+                    <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                        <h1 class="text-primary mb-3"><i class="far fa-plus-square"></i></h1>
+                        <h4 class="text-primary mb-3">إضافة سياق جديد</h4>
+                        <p class="text-muted mb-3">شارك سياقك مع المجتمع</p>
+                        <a href="/shortcuts/create" class="btn btn-primary">إنشاء سياق</a>
                     </div>
                 </div>
-            @endforelse
-            @auth
-                    <div class="col mb-5">
-                        <a href="/shortcuts/create" class="stretched-link"></a>
-                        <div class="card h-100 bg-light" style="border-radius: 10px; background-color: ">
-                            <div class="card-body">
-                                <div class="float-left">
-                                    <h1 class="card-title text-info"><i class="far fa-plus-square"></i></h1>
-                                </div>
-                                <div class="float-right">
-                                </div>
-                            </div>
-                            <div class="card-footer pt-0 border-top-0 bg-transparent">
-                                <h4 class="card-title"><a href="/shortcuts/create" class="uk-button uk-button-default btt text-info" uk-toggle="">اضافة اختصار</a></h4>
-                            </div>
-                        </div>
-                    </div>
-            @endauth
-
-        </div>
-        <div style="align-items: center">
-            <span>{{$shortcuts->links("pagination::bootstrap-4")}}</span>
-        </div>
-        <br><br><br>
+            </div>
+        @endauth
     </div>
-</section>
+    
+    <div class="d-flex justify-content-center mt-4">
+        {{ $shortcuts->links("pagination::bootstrap-4") }}
+    </div>
+</div>
+
 @include('includes._footer')
 @endsection
 

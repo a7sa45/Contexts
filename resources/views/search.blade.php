@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title','البحث عن الإختصارات')
-@section('description','الاختصارات بالعربي - موقع لعرض اختصارات الايفون المبرمجة من قبل المحترفين في الوطن العربي')
+@section('title','البحث عن السياقات')
+@section('description','سياق - موقع لعرض السياقات والمواضيع من قبل المحترفين في الوطن العربي')
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
@@ -12,7 +12,7 @@
                     </div>
                     <!--end of col-->
                     <div class="col">
-                        <input class="form-control form-control-lg form-control-borderless" name="search" type="search" placeholder="ابحث باسم الاختصار او بالوصف">
+                        <input class="form-control form-control-lg form-control-borderless" name="search" type="search" placeholder="ابحث باسم السياق او بالوصف">
                     </div>
                     <!--end of col-->
                     <!--
@@ -33,56 +33,32 @@
       </div> -->
     <hr>
     @if($shortcuts->isNotEmpty())
-        
-            <div class="post-list">
-                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
-                    @foreach ($shortcuts as $short)
-                        <div class="col mb-5">
-                            <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $short->color }});">
-                                <div class="card-body">
-                                    <div class="float-left">
-                                        <h1 class="card-title text-white"><i class="{{ $short->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
-                                    </div>
-                                    <div class="float-right" style="z-index:3; position:relative;">
-                                        <h3 class="card-title text-white">
-                                            <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fas fa-share-alt"></i>
-                                            </a>
-                                            <div class="dropdown-menu">
-                                                <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
-                                                    <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
-                                                </a>
-                                                <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                                    <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
-                                                </a>
-                                                <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                                    <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
-                                                </a>
-                                            </div>
-                                        </h3>
-                                    </div>
+        <h4 class="mb-4">نتائج البحث عن: "{{ $search }}"</h4>
+        <div class="row">
+            @foreach ($shortcuts as $context)
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $context->color }}); min-height: 280px;">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h1 class="text-white mb-3"><i class="fas fa-hashtag"></i></h1>
+                            <h4 class="text-white mb-2">{{ $context->title }}</h4>
+                            <p class="text-white small flex-grow-1">{{ Str::limit($context->body, 100) }}</p>
+                            <div class="mt-auto">
+                                <div class="mb-3">
+                                    <span class="badge badge-light ml-2"><i class="fas fa-heart"></i> {{ $context->likeCount }}</span>
+                                    <span class="badge badge-light"><i class="fas fa-comment"></i> {{ $context->tweets->count() }}</span>
                                 </div>
-                                <div class="card-footer pt-0 border-top-0 bg-transparent">
-                                    <a href="/shortcuts/{{ $short->id }}"><h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5></a>
-                                    <a href="/shortcuts/{{ $short->id }}" class="stretched-link"></a>
-                                    <!--
-                                    <p class="card-text text-white text-truncate" style="font-size: small;">
-                                        <span class="badge badge-light"><svg class="bi bi-person-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
-                                        </svg> {{ $short->user->name }} </span>
-                                    </p>-->
-                                </div>
+                                <a href="/shortcuts/{{ $context->id }}" class="btn btn-light btn-sm">عرض السياق</a>
                             </div>
                         </div>
-                    @endforeach
+                    </div>
                 </div>
-            </div>
-        
+            @endforeach
+        </div>
     @else 
-    <div style="text-align: center">
-        <h2>لم نعثر على "{{$search}}"</h2>
-    </div>
-@endif
+        <div class="alert alert-warning text-center mt-4">
+            <i class="fas fa-search"></i> لم نعثر على نتائج للبحث عن "{{ $search }}"
+        </div>
+    @endif
 </div>
 @include('includes._footer')
 @endsection

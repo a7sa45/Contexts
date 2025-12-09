@@ -14,12 +14,19 @@ class UserFactory extends Factory
      */
     public function definition()
     {
+        $name = $this->faker->name();
+        $username = strtolower(str_replace(' ', '', $name)) . rand(100, 999);
+        
         return [
-            'name' => $this->faker->name(),
+            'name' => $name,
+            'username' => $username,
             'email' => $this->faker->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             'remember_token' => Str::random(10),
+            'bio' => $this->faker->sentence(10),
+            'url' => $this->faker->url(),
+            'photo_url' => 'https://ui-avatars.com/api/?name=' . urlencode($name) . '&background=random',
         ];
     }
 

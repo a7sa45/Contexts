@@ -45,20 +45,18 @@ class ShortcutController extends Controller
         $data = request()->validate([
             'title'  => ['required', 'string'],
             'body'   => ['required', 'string'],
-            'url'    => ['required', 'url'],
-            'icon'   => ['required', 'string'],
+            'icon'   => ['nullable', 'string'],
             'color'  => ['required', 'string'],    
         ]);
 
         auth()->user()->shortcuts()->create([
             'title' => $data['title'],
             'body' => $data['body'],
-            'url' => $data['url'],
-            'icon' => $data['icon'],
+            'icon' => $data['icon'] ?? 'fas fa-hashtag',
             'color' => $data['color'],
         ]);
 
-        return redirect('/shortcuts')->with('success', 'تم انشاء الاختصار بنجاح !');
+        return redirect('/shortcuts')->with('success', 'تم انشاء السياق بنجاح !');
     }
 
     /**
@@ -73,6 +71,9 @@ class ShortcutController extends Controller
         {
             abort(404);
         }
+        $shortcut->load(['tweets' => function($query) {
+            $query->orderBy('created_at', 'desc');
+        }]);
         return view('shortcuts.show', compact('shortcut'));
     }
 
@@ -109,16 +110,14 @@ class ShortcutController extends Controller
         $data = request()->validate([
             'title'  => ['required', 'string'],
             'body'   => ['required', 'string'],
-            'url'    => ['required', 'url'],
-            'icon'   => ['required', 'string'],
+            'icon'   => ['nullable', 'string'],
             'color'  => ['required', 'string'],
         ]);
 
         $shortcut->update([
             'title' => $data['title'],
             'body' => $data['body'],
-            'url' => $data['url'],
-            'icon' => $data['icon'],
+            'icon' => $data['icon'] ?? $shortcut->icon,
             'color' => $data['color'],
         ]);
 
@@ -158,5 +157,38 @@ class ShortcutController extends Controller
         $short->save();
         
         return redirect('/shortcuts/'.$id)->with('warning', 'تم الغاء الاعجاب !');
+    }
+
+    /**
+     * Display tweets for a specific context/shortcut
+     *
+     * @param  \App\Models\Shortcut  $shortcut
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function tweets(Shortcut $shortcut, Request $request)
+    {
+        if($shortcut == null)
+        {
+            abort(404);
+        }
+
+        $query = $shortcut->tweets()->with('user', 'comments', 'retweets');
+
+        // البحث في التغريدات
+        if ($request->has('search') && $request->search != '') {
+            $searchTerm = $request->search;
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('content', 'LIKE', '%' . $searchTerm . '%')
+                  ->orWhereHas('user', function($q) use ($searchTerm) {
+                      $q->where('name', 'LIKE', '%' . $searchTerm . '%')
+                        ->orWhere('username', 'LIKE', '%' . $searchTerm . '%');
+                  });
+            });
+        }
+
+        $tweets = $query->latest()->paginate(20);
+        
+        return view('shortcuts.tweets', compact('shortcut', 'tweets'));
     }
 }

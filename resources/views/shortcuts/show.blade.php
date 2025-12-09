@@ -50,13 +50,15 @@
         <div class="card-body">
           <div class="card text-white text-center p-3" style="background: linear-gradient({{ $shortcut->color }});">
             <blockquote class="blockquote mb-0">
-              <h1 class="card-title text-white"><i class="{{ $shortcut->icon }}"></i>{{--<i class="fab {{ $shortcut->icon }}"></i><i class="fas {{ $shortcut->icon }}"></i>--}}</h1>
+              <h1 class="card-title text-white"><i class="fas fa-hashtag"></i></h1>
                 <h2>{{ $shortcut->title }}</h2>
               <footer class="blockquote-footer text-white">
                 <p>{{ $shortcut->body }}</p>
               </footer>
             </blockquote>
-            <button style="font-size: 24px" onclick="window.location.href='{{ $shortcut->url }}';" type="button" class="btn btn-outline-light"><i class="fas fa-cloud-download-alt"></i> تحميل </button>
+            <button style="font-size: 24px; margin-top: 20px;" onclick="window.location.href='/shortcuts/{{ $shortcut->id }}/tweets';" type="button" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-sign-in-alt"></i> دخول السياق
+            </button>
           </div>
           @auth
           <div style="display: inline">
@@ -86,7 +88,7 @@
                 <i class="fas fa-share-alt"></i>
               </a>
               <div class="dropdown-menu">
-                <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $shortcut->id }}&text={{ $shortcut->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
+                <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $shortcut->id }}&text={{ $shortcut->title }}&hashtags=سياق" target="_blank">
                     <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
                 </a>
                 <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $shortcut->id }}" target="_blank">
@@ -114,10 +116,11 @@
       <!--End card show shortcat-->
     <br>
 
-      
-<br>
-
+<!-- External Comments Section -->
 <div class="card">
+    <div class="card-header">
+        <h4><i class="fas fa-comment-dots"></i> التعليقات على السياق</h4>
+    </div>
     <section>
       @foreach ($shortcut->comments as $comment)
             <div class="media" style="margin: 20px;"><a style="color: #212529" href="/<?php echo '@'.$comment->user->username ?>"> <img style="border-radius: 50%" src="{{ $comment->user->photo_url }}" class="mr-3" height="50"></a>

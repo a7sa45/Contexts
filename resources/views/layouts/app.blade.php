@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'الاختصارات بالعربي')</title>
+    <title>@yield('title', 'سياق')</title>
 
 
     <!-- Scripts -->
@@ -17,19 +17,19 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/all.css') }}">
 
-    <meta name="title" content="@yield('title', 'الاختصارات بالعربي')">
-    <meta name="description" content="@yield('description', 'موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع')">
+    <meta name="title" content="@yield('title', 'سياق')">
+    <meta name="description" content="@yield('description', 'موقع يمكنك من العثور على السياقات والمواضيع والتفاعل معها ومشاركة سياقاتك للجميع')">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shortcuts-ar.com/">
-    <meta property="og:title" content="الاختصارات بالعربي - معرض اختصارات الايفون">
-    <meta property="og:description" ccontent="موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع">
+    <meta property="og:title" content="سياق - معرض السياقات والمواضيع">
+    <meta property="og:description" ccontent="موقع يمكنك من العثور على السياقات والمواضيع والتفاعل معها ومشاركة سياقاتك للجميع">
     <meta property="og:image" content="/social.png">
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://shortcuts-ar.com/">
-    <meta property="twitter:title" content="الاختصارات بالعربي - معرض اختصارات الايفون">
-    <meta property="twitter:description" ccontent="موقع يمكنك من العثور على اختصارات الايفون والتفاعل معها وتحميلها ومشاركة اختصاراتك للجميع">
+    <meta property="twitter:title" content="سياق - معرض السياقات والمواضيع">
+    <meta property="twitter:description" ccontent="موقع يمكنك من العثور على السياقات والمواضيع والتفاعل معها ومشاركة سياقاتك للجميع">
     <meta property="twitter:image" content="/social.png">
     
     
@@ -109,7 +109,7 @@
                   </div>
                   
                     <div class="col-4 text-center">
-                    <a class="blog-header-logo text-dark navbar-brand" href="/">الاختصارات بالعربي</a>
+                    <a class="blog-header-logo text-dark navbar-brand" href="/">سياق</a>
                   </div>
                
                   <div class="col-4 d-flex justify-content-end align-items-center">

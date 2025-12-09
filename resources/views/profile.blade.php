@@ -43,7 +43,7 @@
     
     <ul class="nav nav-tabs" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
-          <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">الاختصارات</a>
+          <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">السياقات</a>
         </li>
         <li class="nav-item" role="presentation">
           <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false">الاعجابات</a>
@@ -51,190 +51,201 @@
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="comment-tab" data-toggle="tab" href="#comment" role="tab" aria-controls="comment" aria-selected="false">التعليقات والردود</a>
           </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="tweets-tab" data-toggle="tab" href="#tweets" role="tab" aria-controls="tweets" aria-selected="false">التغريدات</a>
+          </li>
       </ul>
       <div class="tab-content" id="myTabContent">
         <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-            <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center pt-3">
-                @forelse ($shortcuts as $short)
-                    <div class="col mb-5">
-                        <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $short->color }});">
-                            <div class="card-body "><!--p-4-->
-                                <div class="float-left">
-                                    <h1 class="card-title text-white"><i class="{{ $short->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
+            <div class="row pt-3">
+                @forelse ($shortcuts as $context)
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $context->color }}); min-height: 280px;">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h1 class="text-white mb-3"><i class="fas fa-hashtag"></i></h1>
+                                <h4 class="text-white mb-2">{{ $context->title }}</h4>
+                                <p class="text-white small flex-grow-1">{{ Str::limit($context->body, 100) }}</p>
+                                <div class="mt-auto">
+                                    <div class="mb-3">
+                                        <span class="badge badge-light ml-2"><i class="fas fa-heart"></i> {{ $context->likeCount }}</span>
+                                        <span class="badge badge-light"><i class="fas fa-comment"></i> {{ $context->tweets->count() }}</span>
+                                    </div>
+                                    <a href="/shortcuts/{{ $context->id }}" class="btn btn-light btn-sm">عرض السياق</a>
                                 </div>
-                                <div class="float-right" style="z-index:3; position:relative;">
-                                    <h3 class="card-title text-white">
-                                        <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                            <i class="fas fa-share-alt"></i>
-                                        </a>
-                                        <div class="dropdown-menu">
-                                            <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
-                                                <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
-                                            </a>
-                                            <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                                <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
-                                            </a>
-                                            <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                                <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
-                                            </a>
-                                        </div>
-                                    </h3>
-                                </div>
-                            </div>
-                            <div class="card-footer pt-0 border-top-0 bg-transparent"><!--p-4-->
-                                <h5 class="fw-bolder text-white text-truncate"> {{ $short->title }} </h5>
-                                <a href="/shortcuts/{{ $short->id }}" class="stretched-link"></a>
                             </div>
                         </div>
                     </div>
                 @empty
-                    <div class="col mb-5">
-                        <div class="card h-100 bg-warning" style="border-radius: 10px; background-color: ">
-                            <div class="card-body">
-                                <div class="float-left">
-                                    <h1 class="card-title text-info"><i class="fas fa-italic"></i></h1>
-                                </div>
-                                <div class="float-right">
-                                </div>
-                            </div>
-                            <div class="card-footer pt-0 border-top-0 bg-transparent">
-                                <h4 class="card-title"> لا توجد اختصارات</a></h4>
-                            </div>
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle"></i> لا توجد سياقات
                         </div>
                     </div>
                 @endforelse
-                    @auth
-                        @if(Auth::user()->id == $username->id)
-                            <div class="col mb-5">
-                                <div class="card h-100 bg-light" style="border-radius: 10px; background-color: ">
-                                    <div class="card-body p-4">
-                                        <div class="float-left">
-                                            <h1 class="card-title text-info"><i class="far fa-plus-square"></i></h1>
-                                        </div>
-                                        <div class="float-right">
-                                        </div>
-                                    </div>
-                                    <div class="card-footer pt-0 border-top-0 bg-transparent">
-                                        <h4 class="card-title"><a href="/shortcuts/create" class="uk-button uk-button-default btt text-info" uk-toggle="">اضافة اختصار</a></h4>
-                                    </div>
+                
+                @auth
+                    @if(Auth::user()->id == $username->id)
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light text-center" style="border-radius: 10px; min-height: 280px; border: 2px dashed #dee2e6;">
+                                <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                                    <h1 class="text-primary mb-3"><i class="far fa-plus-square"></i></h1>
+                                    <h4 class="text-primary mb-3">إضافة سياق جديد</h4>
+                                    <a href="/shortcuts/create" class="btn btn-primary">إنشاء سياق</a>
                                 </div>
                             </div>
-                        @endif
-                    @endauth
+                        </div>
+                    @endif
+                @endauth
             </div>
         </div>
         <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
-            <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center pt-3">
-            @forelse ($likes as $like)
-                <div class="col mb-5">
-                    <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $like->color }});">
-                        <div class="card-body "><!--p-4-->
-                            <div class="float-left">
-                                <h1 class="card-title text-white"><i class="{{ $like->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
+            <div class="row pt-3">
+            @forelse ($likes as $context)
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $context->color }}); min-height: 280px;">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h1 class="text-white mb-3"><i class="fas fa-hashtag"></i></h1>
+                            <h4 class="text-white mb-2">{{ $context->title }}</h4>
+                            <p class="text-white small flex-grow-1">{{ Str::limit($context->body, 100) }}</p>
+                            <div class="mt-auto">
+                                <div class="mb-3">
+                                    <span class="badge badge-light ml-2"><i class="fas fa-heart"></i> {{ $context->likeCount }}</span>
+                                    <span class="badge badge-light"><i class="fas fa-comment"></i> {{ $context->tweets->count() }}</span>
+                                </div>
+                                <a href="/shortcuts/{{ $context->id }}" class="btn btn-light btn-sm">عرض السياق</a>
                             </div>
-                            <div class="float-right" style="z-index:3; position:relative;">
-                                <h3 class="card-title text-white">
-                                    <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fas fa-share-alt"></i>
-                                    </a>
-                                    <div class="dropdown-menu">
-                                        <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
-                                            <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
-                                        </a>
-                                        <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                            <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
-                                        </a>
-                                        <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                            <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
-                                        </a>
-                                    </div>
-                                </h3>
-                            </div>
-                        </div>
-                        <div class="card-footer pt-0 border-top-0 bg-transparent"><!--p-4-->
-                            <h5 class="fw-bolder text-white text-truncate"> {{ $like->title }} </h5>
-                            <a href="/shortcuts/{{ $like->id }}" class="stretched-link"></a>
-                            <!--
-                            <p class="card-text text-white text-truncate" style="font-size: small;">
-                                <span class="badge badge-light"><svg class="bi bi-person-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
-                                </svg> {{ $like->user->name }} </span>
-                            </p>-->
                         </div>
                     </div>
                 </div>
             @empty
-                <div class="col mb-5">
-                    <div class="card h-100 bg-warning" style="border-radius: 10px; background-color: ">
-                        <div class="card-body">
-                            <div class="float-left">
-                                <h1 class="card-title text-info"><i class="fas fa-heart-broken"></i></h1>
-                            </div>
-                            <div class="float-right">
-                            </div>
-                        </div>
-                        <div class="card-footer pt-0 border-top-0 bg-transparent">
-                            <h4 class="card-title"> لا توجد اعجابات</a></h4>
-                        </div>
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-heart-broken"></i> لا توجد إعجابات
                     </div>
                 </div>
             @endforelse
             </div>
         </div>
         <div class="tab-pane fade" id="comment" role="tabpanel" aria-labelledby="comment-tab">
-            <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center pt-3">
+            <div class="row pt-3">
             @forelse ($comments as $comment)
-            <div class="col mb-5">
-                <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $comment->shortcut->color }});">
-                    <a href="/shortcuts/{{ $comment->id }}" class="stretched-link"></a>
-                    <div class="card-body "><!--p-4-->
-                        <div class="float-left">
-                            <h1 class="card-title text-white"><i class="{{ $comment->shortcut->icon }}"></i><a href="#modal-center" class="uk-button uk-button-default btt text-white" uk-toggle=""></a></h1>
-                        </div>
-                        <div class="float-right" style="z-index:3; position:relative;">
-                            <h3 class="card-title text-white">
-                                <a class="text-white" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                                    <i class="fas fa-share-alt"></i>
-                                </a>
-                                <div class="dropdown-menu">
-                                    <a class="m-2" href="http://twitter.com/share?url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}&text={{ $short->title }}&hashtags=الاختصارات_بالعربي" target="_blank">
-                                        <img src="http://www.simplesharebuttons.com/images/somacro/twitter.png" height="30px" alt="Twitter" />
-                                    </a>
-                                    <a class="m-1" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                        <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" height="30px" alt="LinkedIn" />
-                                    </a>
-                                    <a class="m-1" href="https://wa.me/?text={{ $short->title }}%20%20https://www.shortcuts-ar.com/shortcuts/{{ $short->id }}" target="_blank">
-                                        <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" height="30px" alt="LinkedIn" />
-                                    </a>
-                                </div>
-                            </h3>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100" style="border-radius: 10px; background: linear-gradient({{ $comment->shortcut->color }}); min-height: 280px;">
+                        <div class="card-body text-center d-flex flex-column">
+                            <h1 class="text-white mb-3"><i class="fas fa-hashtag"></i></h1>
+                            <h4 class="text-white mb-2">{{ $comment->shortcut->title }}</h4>
+                            <div class="mb-2 flex-grow-1">
+                                <p class="text-white small mb-0" style="font-style: italic; opacity: 0.9;"><i class="fas fa-quote-right"></i> "{{ Str::limit($comment->comment, 80) }}"</p>
+                            </div>
+                            <div class="mt-auto">
+                                <a href="/shortcuts/{{ $comment->shortcut->id }}" class="btn btn-light btn-sm">عرض السياق</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-footer pt-0 border-top-0 bg-transparent"><!--p-4-->
-                        <a href="/shortcuts/{{ $comment->shortcut->id }}"><h5 class="fw-bolder text-white"> {{ $comment->shortcut->title }} </h5></a>
-                    </div>
-                    <div class="card-footer text-white" style=" color: #fff">
-                        <a style="color: #fff" href="/shortcuts/{{ $comment->shortcut->id }}"><p><b>{{ $comment->comment }}</b></p></a>
-                  </div>
                 </div>
-            </div>
             @empty
-                <div class="col mb-5">
-                    <div class="card h-100 bg-warning" style="border-radius: 10px; background-color: ">
-                        <div class="card-body">
-                            <div class="float-left">
-                                <h1 class="card-title text-info"><i class="fas fa-comment-slash"></i></h1>
-                            </div>
-                            <div class="float-right">
-                            </div>
-                        </div>
-                        <div class="card-footer pt-0 border-top-0 bg-transparent">
-                            <h4 class="card-title"> لا توجد تعليقات او ردود</a></h4>
-                        </div>
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-comment-slash"></i> لا توجد تعليقات أو ردود
                     </div>
                 </div>
             @endforelse
             </div>
+        </div>
+        
+        {{-- تبويب التغريدات --}}
+        <div class="tab-pane fade" id="tweets" role="tabpanel" aria-labelledby="tweets-tab">
+            <div class="row pt-3">
+            @forelse ($tweets as $tweet)
+                <div class="col-12 mb-3">
+                    <div class="card" style="border-radius: 10px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.boxShadow=''; this.style.transform='';" onclick="window.location.href='/tweets/{{ $tweet->id }}'">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-start">
+                                <a href="/{{ '@' . $tweet->user->username }}" onclick="event.stopPropagation();" class="ml-2">
+                                    <img src="{{ $tweet->user->photo_url }}" class="rounded-circle" style="width: 48px; height: 48px;" alt="{{ $tweet->user->name }}">
+                                </a>
+                                <div class="flex-grow-1">
+                                    <div class="mb-1">
+                                        <a href="/{{ '@' . $tweet->user->username }}" class="text-dark font-weight-bold" onclick="event.stopPropagation();" style="text-decoration: none;">{{ $tweet->user->name }}</a>
+                                        <small class="text-muted mr-1">{{ $tweet->user->username }}@</small>
+                                        <small class="text-muted">· {{ $tweet->created_at->diffForHumans() }}</small>
+                                    </div>
+                                    <p class="mb-3" style="line-height: 1.5;">{{ $tweet->content }}</p>
+                                    <div class="d-flex align-items-center text-muted" style="font-size: 0.9rem;">
+                                        @auth
+                                            @if($tweet->liked(Auth::id()))
+                                                <form action="{{ route('unlike.tweet', $tweet->id) }}" method="POST" class="d-inline ml-4" onclick="event.stopPropagation();">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-link text-danger p-0" style="text-decoration: none;">
+                                                        <i class="fas fa-heart ml-1"></i> <span>{{ $tweet->likeCount }}</span>
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <form action="{{ route('like.tweet', $tweet->id) }}" method="POST" class="d-inline ml-4" onclick="event.stopPropagation();">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-link text-muted p-0" style="text-decoration: none;">
+                                                        <i class="far fa-heart ml-1"></i> <span>{{ $tweet->likeCount }}</span>
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        @else
+                                            <span class="ml-4">
+                                                <i class="far fa-heart ml-1"></i> {{ $tweet->likeCount }}
+                                            </span>
+                                        @endauth
+                                        <span class="text-muted ml-4">
+                                            <i class="fas fa-comment ml-1"></i> {{ $tweet->comments->count() }}
+                                        </span>
+                                        @auth
+                                            @if($tweet->retweetedBy(Auth::id()))
+                                                <form action="{{ route('unretweet', $tweet->id) }}" method="POST" class="d-inline ml-4" onclick="event.stopPropagation();">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-link text-success p-0" style="text-decoration: none;">
+                                                        <i class="fas fa-retweet ml-1"></i> <span>{{ $tweet->retweets->count() }}</span>
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <form action="{{ route('retweet', $tweet->id) }}" method="POST" class="d-inline ml-4" onclick="event.stopPropagation();">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-link text-muted p-0" style="text-decoration: none;">
+                                                        <i class="fas fa-retweet ml-1"></i> <span>{{ $tweet->retweets->count() }}</span>
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        @else
+                                            <span class="text-muted ml-4">
+                                                <i class="fas fa-retweet ml-1"></i> {{ $tweet->retweets->count() }}
+                                            </span>
+                                        @endauth
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12 mb-5">
+                    <div class="card bg-light" style="border-radius: 10px;">
+                        <div class="card-body text-center py-5">
+                            <h1 class="text-muted"><i class="fas fa-comment-slash"></i></h1>
+                            <h4 class="text-muted">لا توجد تغريدات</h4>
+                        </div>
+                    </div>
+                </div>
+            @endforelse
+            @auth
+                @if(Auth::user()->id == $username->id)
+                    <div class="col-12 mb-3">
+                        <div class="card bg-light" style="border-radius: 10px;">
+                            <div class="card-body text-center">
+                                <a href="/tweets/create" class="btn btn-primary">
+                                    <i class="far fa-plus-square"></i> إضافة تغريدة جديدة
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            @endauth
             </div>
         </div>
       </div>
